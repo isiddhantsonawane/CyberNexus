@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Cyber Escape - Interactive Cybersecurity Training Game"
+    >
+
+    <title>CYBER ESCAPE // Security Training</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================
+         BACKGROUND
+    ========================== -->
+
+    <canvas id="networkCanvas"></canvas>
+
+    <div class="scanlines"></div>
+
+    <div class="background-grid"></div>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ◈
+            </div>
+
+            <div>
+                <h1>CYBER ESCAPE</h1>
+                <span>SECURITY TRAINING SYSTEM</span>
+            </div>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            <span>
+                SYSTEM ONLINE
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         START SCREEN
+    ========================== -->
+
+    <main>
+
+        <section
+            id="startScreen"
+            class="screen screen--active"
+        >
+
+            <div class="hero">
+
+                <div class="hero-badge">
+                    CYBERSECURITY SIMULATION
+                </div>
+
+                <h2>
+                    ESCAPE THE
+                    <span>CYBER THREAT</span>
+                </h2>
+
+                <p>
+                    Test your cybersecurity knowledge,
+                    identify threats and secure the system
+                    before the countdown reaches zero.
+                </p>
+
+
+                <div class="hero-stats">
+
+                    <div class="stat-card">
+                        <strong>04</strong>
+                        <span>MISSIONS</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong>03</strong>
+                        <span>LIVES</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong>03</strong>
+                        <span>HINTS</span>
+                    </div>
+
+                </div>
+
+
+                <div class="hero-actions">
+
+                    <button
+                        id="startButton"
+                        class="button button--primary button--large"
+                    >
+                        START MISSION
+                    </button>
+
+                    <button
+                        id="howToButton"
+                        class="button button--secondary button--large"
+                    >
+                        HOW TO PLAY
+                    </button>
+
+                </div>
+
+
+                <div class="keyboard-help">
+
+                    <span>
+                        P
+                        <small>PAUSE</small>
+                    </span>
+
+                    <span>
+                        H
+                        <small>HINT</small>
+                    </span>
+
+                    <span>
+                        M
+                        <small>SOUND</small>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GAME SCREEN
+        ========================== -->
+
+        <section
+            id="gameScreen"
+            class="screen"
+        >
+
+            <div class="game-wrapper">
+
+
+                <!-- GAME HEADER -->
+
+                <div class="game-header">
+
+                    <div class="mission-info">
+
+                        <div class="mission-number">
+                            <span>MISSION</span>
+                            <strong id="levelNumber">
+                                01
+                            </strong>
+                        </div>
+
+                        <div>
+                            <h2 id="levelTitle">
+                                Authentication Breach
+                            </h2>
+
+                            <p id="levelObjective">
+                                Recover the administrator password.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="game-controls">
+
+                        <button
+                            id="hintButton"
+                            class="control-button"
+                        >
+                            💡 HINT
+                            <span id="hints">03</span>
+                        </button>
+
+                        <button
+                            id="soundButton"
+                            class="control-button"
+                        >
+                            🔊 SOUND ON
+                        </button>
+
+                        <button
+                            id="pauseButton"
+                            class="control-button"
+                        >
+                            ⏸ PAUSE
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+
+                <div class="progress-section">
+
+                    <div class="progress-label">
+
+                        <span>
+                            MISSION PROGRESS
+                        </span>
+
+                        <span id="progressText">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="progressBar"
+                            class="progress-bar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HUD -->
+
+                <div class="hud">
+
+                    <div class="hud-item">
+
+                        <span>SCORE</span>
+
+                        <strong id="score">
+                            0000
+                        </strong>
+
+                    </div>
+
+
+                    <div class="hud-item hud-item--timer">
+
+                        <span>TIME REMAINING</span>
+
+                        <strong id="timer">
+                            01:30
+                        </strong>
+
+                    </div>
+
+
+                    <div class="hud-item">
+
+                        <span>SYSTEM INTEGRITY</span>
+
+                        <div
+                            id="livesContainer"
+                            class="lives"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MISSION PANEL -->
+
+                <div class="mission-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span
+                                id="moduleLabel"
+                                class="module-label"
+                            >
+                                SECURE LOGIN MODULE
+                            </span>
+
+                            <h3 id="puzzleHeading">
+                                Administrator Access
+                            </h3>
+
+                        </div>
+
+                        <div
+                            id="threatBadge"
+                            class="threat-badge"
+                        >
+                            THREAT:
+                            <strong id="threatText">
+                                HIGH
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="levelContent"
+                        class="level-content"
+                    >
+                    </div>
+
+
+                    <div
+                        id="feedbackLine"
+                        class="feedback-line"
+                    >
+
+                        <span
+                            class="feedback-line__icon"
+                        >
+                            i
+                        </span>
+
+                        <span id="feedbackText">
+                            Mission loaded.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TERMINAL -->
+
+                <div class="terminal-status">
+
+                    <span class="terminal-prompt">
+                        root@cyber-escape:~$
+                    </span>
+
+                    <span id="miniTerminalText">
+                        system initialized
+                    </span>
+
+                    <span class="terminal-cursor">
+                        █
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LEVEL COMPLETE
+        ========================== -->
+
+        <section
+            id="completeScreen"
+            class="screen"
+        >
+
+            <div class="result-card">
+
+                <div class="result-icon result-icon--success">
+                    ✓
+                </div>
+
+                <span class="result-label">
+                    MISSION COMPLETE
+                </span>
+
+                <h2>
+                    THREAT NEUTRALIZED
+                </h2>
+
+                <p id="lessonText">
+                    Security lesson.
+                </p>
+
+
+                <div class="result-stats">
+
+                    <div>
+                        <span>TIME BONUS</span>
+                        <strong id="timeBonus">
+                            +0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>MISSION SCORE</span>
+                        <strong id="levelScore">
+                            +0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>TOTAL SCORE</span>
+                        <strong id="totalScore">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="nextLevelButton"
+                    class="button button--primary button--large"
+                >
+                    NEXT MISSION →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GAME OVER
+        ========================== -->
+
+        <section
+            id="gameOverScreen"
+            class="screen"
+        >
+
+            <div class="result-card result-card--danger">
+
+                <div class="result-icon result-icon--danger">
+                    !
+                </div>
+
+                <span class="result-label">
+                    SYSTEM FAILURE
+                </span>
+
+                <h2>
+                    MISSION FAILED
+                </h2>
+
+                <p>
+                    Your security integrity has been compromised.
+                </p>
+
+                <div class="failure-info">
+
+                    <span>
+                        FAILED MISSION
+                    </span>
+
+                    <strong id="failedLevel">
+                        -
+                    </strong>
+
+                    <span>
+                        FINAL SCORE
+                    </span>
+
+                    <strong id="failedScore">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <button
+                    id="retryButton"
+                    class="button button--danger button--large"
+                >
+                    RETRY MISSION
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             WIN SCREEN
+        ========================== -->
+
+        <section
+            id="winScreen"
+            class="screen"
+        >
+
+            <div class="result-card result-card--win">
+
+                <div class="result-icon result-icon--success">
+                    ★
+                </div>
+
+                <span class="result-label">
+                    ALL SYSTEMS SECURED
+                </span>
+
+                <h2>
+                    CYBER DEFENDER
+                </h2>
+
+                <p>
+                    You successfully completed
+                    every cybersecurity mission.
+                </p>
+
+
+                <div class="final-score">
+
+                    <span>
+                        FINAL SCORE
+                    </span>
+
+                    <strong id="finalScore">
+                        0000
+                    </strong>
+
+                </div>
+
+
+                <div class="final-stats">
+
+                    <div>
+                        <span>LIVES REMAINING</span>
+                        <strong id="finalLives">
+                            3
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>RANK</span>
+                        <strong id="rankText">
+                            TRAINEE
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="playAgainButton"
+                    class="button button--primary button--large"
+                >
+                    PLAY AGAIN
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         HOW TO PLAY MODAL
+    ========================== -->
+
+    <div
+        id="howToModal"
+        class="modal"
+        aria-hidden="true"
+    >
+
+        <div class="modal-card">
+
+            <button
+                id="closeHowTo"
+                class="modal-close"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+            <span class="result-label">
+                MISSION BRIEFING
+            </span>
+
+            <h2>
+                HOW TO PLAY
+            </h2>
+
+            <div class="instructions">
+
+                <div class="instruction">
+                    <strong>01</strong>
+                    <p>
+                        Read every piece of evidence carefully.
+                    </p>
+                </div>
+
+                <div class="instruction">
+                    <strong>02</strong>
+                    <p>
+                        Choose the correct cybersecurity action.
+                    </p>
+                </div>
+
+                <div class="instruction">
+                    <strong>03</strong>
+                    <p>
+                        Wrong decisions reduce system integrity.
+                    </p>
+                </div>
+
+                <div class="instruction">
+                    <strong>04</strong>
+                    <p>
+                        Complete missions before the timer expires.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="shortcut-grid">
+
+                <span>
+                    <kbd>P</kbd>
+                    Pause
+                </span>
+
+                <span>
+                    <kbd>H</kbd>
+                    Hint
+                </span>
+
+                <span>
+                    <kbd>M</kbd>
+                    Sound
+                </span>
+
+                <span>
+                    <kbd>ESC</kbd>
+                    Close
+                </span>
+
+            </div>
+
+
+            <button
+                id="modalStartButton"
+                class="button button--primary"
+            >
+                START MISSION
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PAUSE MODAL
+    ========================== -->
+
+    <div
+        id="pauseModal"
+        class="modal"
+        aria-hidden="true"
+    >
+
+        <div class="modal-card pause-card">
+
+            <div class="result-icon">
+                II
+            </div>
+
+            <span class="result-label">
+                SYSTEM PAUSED
+            </span>
+
+            <h2>
+                MISSION ON HOLD
+            </h2>
+
+            <p>
+                Your timer has been paused.
+            </p>
+
+            <button
+                id="resumeButton"
+                class="button button--primary button--large"
+            >
+                RESUME MISSION
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+    ></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
